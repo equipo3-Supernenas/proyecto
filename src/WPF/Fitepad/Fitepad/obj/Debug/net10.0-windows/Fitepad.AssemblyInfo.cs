@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Fitepad")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ee6cb017b31d57d7d384ed007aaacaa71c247804")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a024b452eb999d3cbfb9134a1797e6e2c369781")]
 [assembly: System.Reflection.AssemblyProductAttribute("Fitepad")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Fitepad")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
