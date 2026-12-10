@@ -1,83 +1,161 @@
 # Propuesta de Proyecto: Fitepad
 
-## Titulo del proyecto 🚀
+## Título del proyecto 🚀
 
-**Fitepad** : Una aplicacion para mantener tus rutinas, compartir rutinas y progresos
+**Fitepad**: Una aplicación para mantener rutinas, compartir entrenamientos y seguir el progreso.
 
 ## Datos del Equipo 👥
 
 - **Nombre del proyecto:** Fitepad
-- **Equipo:** Supernenas 
-- **Miembros del equipo:**
-  - Ivan
-  - Chema
-  - Yeray
-  - Salvador
-  - Ruben
-- **Curso**: 2º DAM A - IES Doctor Balmis
+- **Equipo:** Supernenas
+- **Curso:** 2º DAM A - IES Doctor Balmis
 - **Fecha de inicio:** Octubre 2026
+- **Nota sobre el equipo:** Rubén ha causado baja del curso, por lo que no participa en el desarrollo ni en el reparto de tareas del proyecto.
 
-## Alineacion con los Objetivos de Desarrollo Sostenible (ODS) 🌳
+### Miembros, roles y enlaces de GitHub
 
-ODS 3: Salud y Bienestar y ODS 12: Producción y Consumo Responsables
+- **Iván** — Rol: `Hacedor/Gestor` — GitHub: https://github.com/Roxempa
+- **Chema** — Rol: `Analista` — GitHub: https://github.com/chemorz
+- **Yeray** — Rol: `Divergente/Desarrollador` — GitHub: https://github.com/yeryy30
+- **Salvador** — Rol: `Armonizador/Colaborador` — GitHub: https://github.com/GyroZeppeli1995
+- **Rubén** *(baja del curso)*
 
-## Descripcion del problema ⚠️
+## Alineación con los Objetivos de Desarrollo Sostenible (ODS) 🌳
 
-La falta de motivacion de las personas para mantener una rutina de deporte y mantener una vida sana y saludable
+Fitepad plantea una solución multiplataforma (aplicación Android y aplicación de escritorio WPF, junto con la base de datos y lógica asociadas) orientada a convertir el ejercicio físico y los hábitos saludables en una dinámica constante y motivadora:
 
-## Descripcion de la solucion propuesta 🛡️
+- **ODS 3: Salud y Bienestar:** Busca fomentar la actividad física regular y el bienestar general de los usuarios frente al sedentarismo y la falta de constancia. Al registrar entrenamientos, proponer objetivos progresivos y dar visibilidad al progreso personal, ayuda a que mantener una rutina saludable sea más accesible y sostenida en el tiempo.
+- **ODS 12: Producción y Consumo Responsables:** En el marco de una plataforma digital de hábitos y rutinas, promueve un uso consciente y sostenible de los recursos y contenidos dentro de la aplicación, evitando dinámicas de uso abusivo o vacías y apostando por rutinas seguras, reutilizables y adaptadas a las necesidades reales de cada usuario.
 
-Una forma de gamificar la vida sana y el ejercicio constante, haciendo que pase de ser una obligacion a algo entretenido y con un aspecto social.
+## Descripción del problema ⚠️
+
+Muchas personas tienen intención de hacer ejercicio y llevar una vida más saludable, pero pierden la constancia con facilidad por falta de motivación, ausencia de seguimiento claro de sus avances o sensación de rutina monótona. Cuando entrenar se percibe solo como una obligación aislada y sin acompañamiento o metas visibles, es habitual abandonar a las pocas semanas.
+
+## Descripción de la solución propuesta 🛡️
+
+**Fitepad** propone gamificar el ejercicio físico y el seguimiento de rutinas para que entrenar resulte más atractivo, claro y constante. La aplicación combina organización de rutinas, registro de actividad y seguimiento del progreso con elementos de gamificación (como experiencia, niveles, logros, retos y clasificaciones) y un componente social o de acompañamiento, permitiendo tanto a usuarios como a entrenadores gestionar y seguir la evolución de forma estructurada.
 
 ## Actores y roles 🙋
 
-- Usuario deportista 🏋️:  es el actor principal de la aplicación. Puede consultar y realizar rutinas de entrenamiento, registrar los ejercicios completados, controlar su progreso físico y establecer objetivos personales. Además, puede ganar puntos de experiencia (XP), subir de nivel, desbloquear logros, completar misiones y participar en desafíos para mantener la motivación.
-- Administrador ⚙️: se encarga de gestionar el funcionamiento de la aplicación, administrar las cuentas de usuario y supervisar el sistema de gamificación. Puede configurar retos, gestionar recompensas, definir logros y niveles, y controlar las clasificaciones para garantizar una experiencia equilibrada y motivadora.
-- - Entrenador personal 💪: puede diseñar y recomendar rutinas de entrenamiento, establecer objetivos para los usuarios y realizar un seguimiento de su evolución. También puede crear desafíos personalizados y ayudar a los deportistas a mejorar su rendimiento.
+- **Usuario deportista 🏋️:** Actor principal de la aplicación. Consulta y realiza rutinas de entrenamiento, registra los ejercicios completados, revisa su progreso físico y define objetivos personales. Gana puntos de experiencia (XP), sube de nivel, desbloquea logros, completa desafíos y consulta clasificaciones para mantener la motivación.
+- **Administrador ⚙️:** Gestiona el funcionamiento general del sistema, administra cuentas de usuario y supervisa el sistema de gamificación (configuración de retos, recompensas, logros, niveles y control de clasificaciones) para mantener una experiencia equilibrada.
+- **Entrenador personal 💪:** Diseña y recomienda rutinas de entrenamiento, fija objetivos para los usuarios, crea desafíos personalizados y hace seguimiento de su evolución y rendimiento.
 
 ## Arquitectura general 🔄
 
-![imagen de diagrama de clase que usaremos para WPF](https://i.ibb.co/4nhhPKYR/watermarked-img-12139238787631790076.jpg)
+El proyecto contempla dos clientes (Android en `src/Android/Fitepad` y escritorio WPF en `src/WPF/Fitepad`) conectados con la lógica y persistencia de datos del sistema.
 
 ## Casos de Uso Principales 💬
 
+*(Separados por actor y priorizados en Alta, Media o Baja, complementados con `docs/USER_STORIES.md`).*
+
+### Usuario deportista 🏋️
+
 | Caso de uso | Descripción | Prioridad |
-|---|---|:---:|
+|---|---|---|
 | Realizar una rutina | El usuario consulta una rutina, realiza los ejercicios y marca el entrenamiento como completado. | Alta |
 | Ganar experiencia y subir de nivel | El usuario gana puntos de experiencia (XP) al completar entrenamientos y retos, sube de nivel y desbloquea logros. | Alta |
 | Consultar el progreso | El usuario consulta sus entrenamientos realizados, sus estadísticas y su evolución física. | Alta |
 | Completar desafíos | El usuario participa en misiones y retos para conseguir puntos y recompensas adicionales. | Media |
 | Consultar clasificaciones | El usuario compara sus puntos con los de otros usuarios y consulta su posición en la clasificación. | Media |
 | Personalizar el perfil | El usuario modifica sus datos personales y consulta su nivel, sus puntos y sus logros. | Baja |
-| Gestionar rutinas | El administrador o entrenador crea, modifica y elimina rutinas de entrenamiento. | Media |
+
+### Entrenador personal 💪 y Administrador ⚙️
+
+| Caso de uso | Actor | Descripción | Prioridad |
+|---|---|---|---|
+| Gestionar rutinas | Entrenador personal / Administrador | Crea, modifica y elimina rutinas de entrenamiento y supervisa su adecuación para los usuarios. | Media |
 
 ## Riesgos y Mitigación 🧯
 
 | Riesgo | Mitigación |
 |---|---|
-| Lesiones por realizar ejercicios incorrectamente | Incluir instrucciones claras, imágenes o vídeos explicativos de los ejercicios y recomendaciones de seguridad. |
+| Lesiones por realizar ejercicios incorrectamente | Incluir instrucciones claras, recursos explicativos de los ejercicios y recomendaciones de seguridad. |
 | Pérdida de motivación de los usuarios | Utilizar puntos de experiencia (XP), niveles, logros, retos y recompensas para fomentar la constancia. |
 | Pérdida de datos de los usuarios | Realizar copias de seguridad periódicas y proteger la información almacenada. |
-| Uso fraudulento del sistema de gamificación | Validar los entrenamientos completados para evitar que los usuarios consigan puntos sin realizar las actividades. |
+| Uso fraudulento del sistema de gamificación | Validar los entrenamientos completados para evitar que los usuarios obtengan puntos sin realizar las actividades. |
 | Acceso no autorizado a las cuentas | Implementar contraseñas seguras y sistemas de autenticación para proteger las cuentas. |
 | Errores en las rutinas de entrenamiento | Revisar las rutinas y comprobar que los ejercicios y las instrucciones sean correctos y seguros. |
 
 ## Planificación aproximada 🏃
 
 
-| Sprint | Semanas | Fecha fin | Entregable clave |
+| Sprint | Duración | Fechas | Entregable clave |
 | :---: | :---: | :---: | :--- |
-| Sprint 1 | Semanas 1 - 2 | 12/11/2026 | Diseño básico de la aplicación, creación de la base de datos y sistema de registro e inicio de sesión. |
-| Sprint 2 | Semanas 3 - 4 | 26/11/2026 | Sistema de rutinas, registro de entrenamientos y primeras funciones de gamificación, como puntos de experiencia y niveles. |
-| Sprint 3 | Semanas 5 - 6 | 10/12/2026 | Sistema de logros y desafíos, pruebas de funcionamiento, corrección de errores y entrega de la aplicación. |
+| Sprint 1 | 2 semanas | 07/12/2026 - 20/12/2026 | Diseño básico de la aplicación, estructura inicial y arranque de tareas. |
+| Sprint 2 | 11 días | 07/01/2027 - 17/01/2027 | Avance en funcionalidades base, datos y pantallas iniciales. |
+| Sprint 3 | 2 semanas | 18/01/2027 - 31/01/2027 | Sistema de rutinas, registro de entrenamientos y primeras funciones de gamificación. |
+| Sprint 4 | 2 semanas | 01/02/2027 - 14/02/2027 | Ampliación de funcionalidades, retos y progreso de usuario. |
+| Sprint 5 | 2 semanas | 15/02/2027 - 28/02/2027 | Integración entre módulos, mejoras de interfaz y corrección de errores. |
+| Sprint 6 | 2 semanas | 01/03/2027 - 14/03/2027 | Pruebas finales, pulido y entrega del proyecto. |
 
 ## Reparto de funcionalidad 📑
 
-- Ivan se encarga de hacer los assets y diseño grafico
-- Yeray encargado de las clases de datos de la aplicacion
-- Chema se encargaria de la gamificacion de la aplicacion
-- Salvador se encarga de los viewmodels y la carga de datos
+*(Rubén ha causado baja del curso, por lo que su participación queda fuera del reparto).*
 
-## Organizacion del repositorio 📄
+- **Iván:** Assets y diseño gráfico.
+- **Yeray:** Clases de datos de la aplicación.
+- **Chema:** Sistema de gamificación de la aplicación.
+- **Salvador:** ViewModels y carga de datos.
 
-![imagen de la distribucion actual del repositorio](https://i.ibb.co/5XcCsm4J/Captura-de-pantalla-2026-10-29-124245.png)
+## Organización del repositorio 📄
+
+```text
+proyecto/
+├── .github/
+│   └── workflows/
+│       └── build_apk.yml
+├── docs/
+│   ├── archivos_utiles/
+│   │   ├── Gemini_Generated_Image_ymdhxvymdhxvymdh.jpg
+│   │   ├── prompt_de_dise_o_app_gimnasio_rpg.md
+│   │   └── stitch_rpg_gym_app_design_system.zip
+│   ├── brainstorms/
+│   │   └── brainstorm1.md
+│   ├── diarios/
+│   │   ├── ivan_cuesta.md
+│   │   ├── JoseMaria_Diaz.md
+│   │   ├── ruben_Alemany.md
+│   │   ├── salvador_pareja.md
+│   │   └── yeray_madinyh.md
+│   ├── manuales/
+│   │   └── Como trabajar en una tarea.md
+│   ├── sprints/
+│   │   └── Sprint 1/
+│   │       ├── daily meetings/
+│   │       │   └── daily1.md
+│   │       ├── planning/
+│   │       │   └── planning.md
+│   │       └── reviews/
+│   │           └── review.md
+│   ├── Proyecto.md
+│   └── USER_STORIES.md
+├── src/
+│   ├── Android/
+│   │   └── Fitepad/
+│   │       ├── .idea/
+│   │       ├── app/
+│   │       ├── gradle/
+│   │       ├── .gitignore
+│   │       ├── build.gradle.kts
+│   │       ├── gradle.properties
+│   │       ├── gradlew
+│   │       ├── gradlew.bat
+│   │       └── settings.gradle.kts
+│   └── WPF/
+│       └── Fitepad/
+│           ├── .vs/
+│           │   └── Fitepad.slnx/
+│           │       ├── FileContentIndex/
+│           │       └── v18/
+│           ├── Fitepad/
+│           │   └── obj/
+│           ├── App.xaml
+│           ├── App.xaml.cs
+│           ├── AssemblyInfo.cs
+│           ├── Fitepad.csproj
+│           ├── Fitepad.csproj.user
+│           ├── MainWindow.xaml
+│           ├── MainWindow.xaml.cs
+│           └── Fitepad.slnx
+└── README.md
