@@ -89,6 +89,35 @@ El proyecto contempla dos clientes (Android en `src/Android/Fitepad` y escritori
 | Sprint 5 | 2 semanas | 15/02/2027 - 28/02/2027 | Integración entre módulos, mejoras de interfaz y corrección de errores. |
 | Sprint 6 | 2 semanas | 01/03/2027 - 14/03/2027 | Pruebas finales, pulido y entrega del proyecto. |
 
+Las fechas anteriores son informativas y deben coincidir con GitHub Projects. Las iteraciones de GitHub Projects son la fuente de verdad y no deben modificarse.
+
+### Alcance de la primera entrega
+
+La primera entrega debe centrarse en Android con Kotlin y Jetpack Compose. WPF se considera una plataforma secundaria y no debe ampliarse sin una decisión posterior del equipo.
+
+#### Requisitos originales
+
+- Identidad y perfil básicos.
+- Consulta y ejecución de rutinas.
+- Registro y validación de entrenamientos.
+- Progreso, XP y motivación mínima.
+- Gestión limitada de roles.
+- Persistencia y recuperación segura de datos.
+
+#### Requisitos implícitos pendientes de formalizar
+
+- Preservación del entrenamiento activo ante cambios de estado, derivada de HU-005.
+- Auditoría mínima de cambios administrativos, derivada de HU-014 y HU-017.
+- Estados comprensibles ante fallos de persistencia o autenticación, derivados de HU-002 y HU-018.
+
+#### Mejoras opcionales
+
+- Selección avanzada de rutinas con filtros.
+- Privacidad configurable en clasificaciones.
+- Auditoría visual avanzada.
+
+Estas mejoras no forman parte del MVP hasta que se aprueben y se conviertan en historias verificables.
+
 ## Reparto de funcionalidad 📑
 
 *(Rubén ha causado baja del curso, por lo que su participación queda fuera del reparto).*

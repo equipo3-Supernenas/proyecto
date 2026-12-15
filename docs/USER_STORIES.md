@@ -13,7 +13,8 @@ La estimacion usa tallas de camiseta:
 | M | Funcionalidad media, de uno a tres dias |
 | L | Funcion amplia con varias capas, de tres a cinco dias |
 | XL | Capacidad compleja con varias dependencias, de una a dos sprints |
-| XXL | Iniciativa transversal o demasiado amplia; debe subdividirse antes de implementarla |
+
+Las capacidades XL deben subdividirse en tareas XS, S, M o L antes de iniciar su implementacion. No se utilizaran tallas XXL, que no estan disponibles en GitHub Projects.
 
 La talla indicada para cada historia es global. Las tallas de las tareas permiten repartir el trabajo sin confundirlas con horas exactas.
 
@@ -55,7 +56,7 @@ La talla indicada para cada historia es global. Las tallas de las tareas permite
 - [ ] Crear pruebas unitarias de validacion y persistencia. **S**
 - [ ] Crear una prueba de interfaz del flujo correcto y de los errores principales. **M**
 
-**Dependencias:** HU-002.
+**Dependencias:** Ninguna; HU-002 debe disponer del modelo de usuario creado por esta historia.
 
 ### HU-002 - Iniciar y cerrar sesion
 
@@ -97,7 +98,7 @@ La talla indicada para cada historia es global. Las tallas de las tareas permite
 **Criterios de aceptacion:**
 
 1. El usuario puede consultar y editar nombre, edad, altura y peso.
-2. Edad, altura y peso rechazan valores negativos o fuera de rangos plausibles definidos por el equipo.
+2. Edad, altura y peso rechazan valores negativos. Los limites superiores o inferiores plausibles se documentaran y aprobaran antes de implementar esta historia.
 3. Los cambios validos se guardan y se muestran al volver a la pantalla.
 4. El perfil muestra nivel, XP total y logros desbloqueados.
 5. Solo el propietario y los roles autorizados pueden modificar el perfil.
@@ -170,6 +171,8 @@ La talla indicada para cada historia es global. Las tallas de las tareas permite
 - [ ] Evitar registros duplicados al confirmar varias veces. **M**
 - [ ] Crear pruebas de flujo completo, cancelacion y reintentos. **L**
 
+La ejecucion y el registro de series se mantienen en esta historia. Las reglas de integridad y la activacion de recompensas pertenecen a HU-006.
+
 **Dependencias:** HU-004, HU-006.
 
 ### HU-006 - Validar un entrenamiento completado
@@ -226,6 +229,8 @@ La talla indicada para cada historia es global. Las tallas de las tareas permite
 - [ ] Implementar eliminacion segura y confirmacion. **S**
 - [ ] Aplicar restricciones por rol. **M**
 - [ ] Crear pruebas unitarias y de interfaz de gestion. **L**
+
+Las tareas largas deben dividirse antes de su implementacion: alta y edicion pueden repartirse por separado de ejercicios y eliminacion.
 
 **Dependencias:** HU-002, HU-004.
 
@@ -483,6 +488,8 @@ La talla indicada para cada historia es global. Las tallas de las tareas permite
 - [ ] Registrar cambios administrativos. **M**
 - [ ] Crear pruebas de permisos y configuraciones invalidas. **L**
 
+La configuración global de XP, niveles y clasificaciones se mantiene en esta historia. La creación y asignación de retos personalizados se gestiona en HU-012.
+
 **Dependencias:** HU-002.
 
 ### HU-017 - Administrar cuentas
@@ -517,7 +524,7 @@ La talla indicada para cada historia es global. Las tallas de las tareas permite
 
 - **Actor:** Sistema y administrador
 - **Prioridad:** Alta
-- **Sprint:** 1
+- **Sprint:** 5
 - **Talla:** XL
 
 **Historia:** Como sistema, quiero respaldar los datos y permitir su recuperacion, para reducir el riesgo de perder el progreso de los usuarios.
@@ -563,12 +570,29 @@ La talla indicada para cada historia es global. Las tallas de las tareas permite
 | HU-015 | Consultar clasificaciones | Deportista | Media | 3 | M |
 | HU-016 | Seguir deportistas | Entrenador | Media | 3 | L |
 | HU-017 | Administrar cuentas | Administrador | Media | 3 | L |
-| HU-018 | Respaldar datos | Sistema/Administrador | Alta | 1 | XL |
+| HU-018 | Respaldar datos | Sistema/Administrador | Alta | 5 | XL |
 
 ### Secuenciacion recomendada
 
-1. **Sprint 1:** HU-001, HU-002, HU-018.
+1. **Sprint 1:** HU-001, HU-002 y preparacion documental y arquitectonica.
 2. **Sprint 2:** HU-004, HU-005, HU-006, HU-007, HU-009, HU-010, HU-013.
 3. **Sprint 3:** HU-003, HU-008, HU-011, HU-012, HU-014, HU-015, HU-016, HU-017.
+4. **Sprint 4:** seguimiento por entrenador, clasificaciones y administracion de cuentas.
+5. **Sprint 5:** HU-018 y integracion final de persistencia.
+6. **Sprint 6:** pruebas finales, correcciones y entrega.
 
 Las historias XL deben repartirse en varias tareas o issues antes de iniciar su implementacion. Las tareas largas no forman parte de una unica asignacion directa si no caben en una iteracion.
+
+## 9. Clasificación de propuestas adicionales
+
+Las propuestas siguientes no deben añadirse automáticamente al MVP:
+
+| Referencia propuesta | Clasificación | Necesidad identificable |
+|---|---|---|
+| Recuperar una sesión activa | Requisito implícito | HU-005 exige conservar cambios al pasar a segundo plano y permite pausar/cancelar una sesión. |
+| Datos personales y privacidad configurable | Mejora opcional | HU-015 exige no mostrar datos privados, pero no define que el usuario configure visibilidad. |
+| Estado de disponibilidad | Requisito implícito | Puede integrarse en HU-002 y HU-018; deriva de sus estados de error. |
+| Filtrar rutinas | Mejora opcional | HU-004 permite consultar rutinas, pero los filtros no forman parte expresa del alcance mínimo. |
+| Auditoría avanzada administrativa | Requisito implícito limitado | HU-014 y HU-017 exigen confirmar y registrar cambios; la forma exacta debe definirse dentro de esas historias. |
+
+No se crearán identificadores HU-019 a HU-023 hasta que el alcance las apruebe como requisitos observables.
