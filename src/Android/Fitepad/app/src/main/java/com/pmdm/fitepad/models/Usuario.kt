@@ -6,9 +6,8 @@ data class Usuario(
     override val id : Int,
     override val nombre : String,
     override val email : String,
-    val telefono : Int,
-    val edad : Int,
-    val altura : Float,
-    val peso : Float,
-
+    val telefono : Int? = null,
+    val edad : Int? = null,
+    val altura : Float? = null,
+    val peso : Float? = null,
 ) : IUsuario
